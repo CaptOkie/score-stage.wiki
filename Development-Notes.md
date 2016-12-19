@@ -16,6 +16,10 @@ To find the width of the bar, and stave is temporarily created with the MAX_WIDT
 
 To determine if a bar needs to be wrapped, the total width of an non-wrapping bar is calculated as mention above. If the width is too much for the current row, a new row is started. In the case of a new row, extra bar modifiers need to be added and the total width of the stave needs to be recalculated. Once complete the bar is drawn as the start to a new row.
 
+### Row Filling
+
+To force a row to fill the entire width, the whole row is only drawn when it is complete. To draw the full row, each bar has its percentage of the total width calculated. This percentage is then applied to the maximum width and the X position is updated from the previous bar. Finally, with all the values updated, the bar is drawn.
+
 ## JSON Format
 
 * Bars are not calculated automatically, so each bars stores its exact notes.
