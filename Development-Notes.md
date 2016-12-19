@@ -2,7 +2,19 @@
 
 ## VexFlow
 
-* After some experimentation, VexFlow seems to leave all layout up to the library user. This affects drawing by requiring the manual placement of individual bars, be it horizontally or vertically. This should allow for better performance when drawing changes to the music because only those bars will need to be redrawn.
+### Layout
+
+After some experimentation, VexFlow seems to leave all layout up to the library user. This affects drawing by requiring the manual placement of individual bars, be it horizontally or vertically. This should allow for better performance when drawing changes to the music because only those bars will need to be redrawn.
+
+### Bar Creation
+
+To create a bar all notes are converted to a Vex.Flow.Voice. Then the Vex.Flow.Formatter is used to calculate the minimum required space for the notes. This minimum space is scaled up by some factor (currently 2), and then the notes are formatted to fit that width.
+
+To find the width of the bar, and stave is temporarily created with the MAX_WIDTH of the bar and set on point 0,0. Then any extra width for the stave is extracted by using the stave's note starting location, ending location, and the width and padding of all Vex.Flow.StaveModifier.Position.END Vex.Flow.StaveModifier elements. This allows the notes to fit perfectly into the stave purely based on the amount of space needed by the notes
+
+### Bar Wrapping
+
+To determine if a bar needs to be wrapped, the total width of an non-wrapping bar is calculated as mention above. If the width is too much for the current row, a new row is started. In the case of a new row, extra bar modifiers need to be added and the total width of the stave needs to be recalculated. Once complete the bar is drawn as the start to a new row.
 
 ## JSON Format
 
