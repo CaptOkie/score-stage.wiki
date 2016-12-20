@@ -22,8 +22,9 @@ To force a row to fill the entire width, the whole row is only drawn when it is 
 
 ## JSON Format
 
-* Bars are not calculated automatically, so each bars stores its exact notes.
+* Each bar stores its exact notes. Allows bars to be too full, or incomplete, which is desired.
 * Each bar stores its own time signature so that time signatures for bars are easily changed, and when rendering the previous bar would only need to be checked to determine if the current bar needs to show a time signature.
+* Each bar stores its own key signature, for the same reason as bar signatures.
 
 ```JavaScript
 // Note
@@ -36,5 +37,5 @@ To force a row to fill the entire width, the whole row is only drawn when it is 
 { 'upper' : <number>, 'lower' : <number> }
 
 // Bar
-{ 'time' : <TimeSignature>, 'ticks' : [ <Tick>, ... ] }
+{ 'time' : <TimeSignature>, 'keySig' : <string>, 'ticks' : [ <Tick>, ... ] }
 ```
