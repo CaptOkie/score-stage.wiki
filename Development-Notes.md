@@ -28,7 +28,7 @@ To force a row to fill the entire width, the whole row is only drawn when it is 
 
 ```JavaScript
 // Note
-{ 'letter' : <string>, 'octave' : <number> }
+{ 'letter' : <string>, 'octave' : <number>, 'accidental', <string> }
 
 // Tick
 { 'duration' : <string>, 'notes' : [ <Note>, ... ] }
