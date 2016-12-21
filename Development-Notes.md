@@ -24,7 +24,7 @@ To force a row to fill the entire width, the whole row is only drawn when it is 
 
 * Each bar stores its exact notes. Allows bars to be too full, or incomplete, which is desired.
 * Each bar stores its own time signature so that time signatures for bars are easily changed, and when rendering the previous bar would only need to be checked to determine if the current bar needs to show a time signature.
-* Each bar stores its own key signature, for the same reason as bar signatures.
+* Each bar stores its own key signature, for the same reason as time signatures.
 
 ```JavaScript
 // Note
