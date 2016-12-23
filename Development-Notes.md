@@ -28,14 +28,32 @@ To force a row to fill the entire width, the whole row is only drawn when it is 
 
 ```JavaScript
 // Note
-{ 'letter' : <string>, 'octave' : <number>, 'accidental', <string> }
+{
+  'letter' : <string>,
+  'octave' : <number>,
+  'accidental', <string>
+}
 
 // Tick
-{ 'duration' : <string>, 'notes' : [ <Note>, ... ] }
+{
+  'duration' : <string>,
+  'notes' : [ <Note>, ... ]
+}
 
 // TimeSignature
-{ 'upper' : <number>, 'lower' : <number> }
+{
+  'upper' : <number>,
+  'lower' : <number>
+}
 
 // Bar
-{ 'timeSig' : <TimeSignature>, 'keySig' : <string>, 'ticks' : [ <Tick>, ... ] }
+{
+  'timeSig' : <TimeSignature>,
+  'keySig' : <string>,
+  'ticks' : [ <Tick>, ... ]
+  'modifiers' : {
+    'begin' : <string>,
+    'end' : <string>
+  }
+}
 ```
