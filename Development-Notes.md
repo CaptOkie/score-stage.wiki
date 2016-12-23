@@ -37,5 +37,5 @@ To force a row to fill the entire width, the whole row is only drawn when it is 
 { 'upper' : <number>, 'lower' : <number> }
 
 // Bar
-{ 'time' : <TimeSignature>, 'keySig' : <string>, 'ticks' : [ <Tick>, ... ] }
+{ 'timeSig' : <TimeSignature>, 'keySig' : <string>, 'ticks' : [ <Tick>, ... ] }
 ```
